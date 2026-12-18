@@ -36,7 +36,8 @@
       <AdditionalDependencies Condition="$(Configuration.Contains('Debug'))">mimalloc-static-debug.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Lib>
     <PreBuildEvent>
-      <Command>where /q git
+      <Command>cd /d &quot;%(ProjectDir)&quot;
+where /q git
 if errorlevel 1 (
   echo git not found
   goto :EOF
