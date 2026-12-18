@@ -155,6 +155,9 @@ public:
     virtual void save(NET_Packet& output_packet);
     virtual void load(IReader& input_packet);
 
+    // === Script API para mods ===
+    void script_add_mag_size(int delta); // modifica el tamano del cargador (min. 1)
+
 protected:
     virtual bool install_upgrade_impl(LPCSTR section, bool test);
 

@@ -1537,3 +1537,13 @@ void CWeaponMagazined::FireBullet(const Fvector& pos, const Fvector& shot_dir, f
     }
     inherited::FireBullet(pos, shot_dir, fire_disp, cartridge, parent_id, weapon_id, send_hit, GetAmmoElapsed());
 }
+
+// ---------------------------------------------------------------------------
+// Script API para mods (roguelike chips). Ver WeaponMagazined.h.
+// ---------------------------------------------------------------------------
+void CWeaponMagazined::script_add_mag_size(int delta)
+{
+    iMagazineSize = std::max(1, iMagazineSize + delta);
+    if (iAmmoElapsed > iMagazineSize)
+        iAmmoElapsed = iMagazineSize;
+}

@@ -526,6 +526,18 @@ luabind::class_<CScriptGameObject>& script_register_game_object2(luabind::class_
         .def("iterate_installed_upgrades", &CScriptGameObject::IterateInstalledUpgrades)
         .def("weapon_in_grenade_mode", &CScriptGameObject::WeaponInGrenadeMode)
 
+        // Script API para mods: stats de arma en runtime (roguelike chips)
+        .def("add_hit_power", &CScriptGameObject::AddHitPower)
+        .def("get_hit_power", &CScriptGameObject::GetHitPower)
+        .def("set_weapon_rpm", &CScriptGameObject::SetWeaponRPM)
+        .def("get_weapon_rpm", &CScriptGameObject::GetWeaponRPM)
+        .def("add_weapon_dispersion", &CScriptGameObject::AddWeaponDispersion)
+        .def("add_weapon_recoil", &CScriptGameObject::AddWeaponRecoil)
+        .def("set_weapon_misfire", &CScriptGameObject::SetWeaponMisfire)
+        .def("get_weapon_misfire", &CScriptGameObject::GetWeaponMisfire)
+        .def("add_weapon_bullet_speed", &CScriptGameObject::AddWeaponBulletSpeed)
+        .def("add_weapon_mag_size", &CScriptGameObject::AddWeaponMagSize)
+
         // For CHudItem
         .def("play_hud_motion", &CScriptGameObject::PlayHudMotion)
         .def("switch_state", &CScriptGameObject::SwitchState)

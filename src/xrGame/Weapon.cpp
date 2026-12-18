@@ -1974,3 +1974,63 @@ u32 CWeapon::Cost() const
     }
     return res;
 }
+
+// ---------------------------------------------------------------------------
+// Script API para mods (roguelike chips). Ver Weapon.h.
+// ---------------------------------------------------------------------------
+void CWeapon::script_add_hit_power(float delta)
+{
+    for (int i = 0; i < egdCount; ++i)
+    {
+        fvHitPower[i] += delta;
+        fvHitPowerCritical[i] += delta;
+    }
+}
+
+float CWeapon::script_get_hit_power() const
+{
+    return fvHitPower[egdMaster];
+}
+
+void CWeapon::script_set_rpm(float rpm)
+{
+    if (rpm <= 0.0f)
+        return;
+    fOneShotTime = 60.0f / rpm;
+}
+
+float CWeapon::script_get_rpm() const
+{
+    return (fOneShotTime > EPS) ? (60.0f / fOneShotTime) : 0.0f;
+}
+
+void CWeapon::script_add_dispersion(float delta_deg)
+{
+    fireDispersionBase += delta_deg * (PI / 180.0f);
+    clamp(fireDispersionBase, 0.0001f, 2.0f);
+}
+
+void CWeapon::script_add_recoil(float delta)
+{
+    cam_recoil.Dispersion += delta;
+    cam_recoil.DispersionInc += delta * 0.5f;
+    zoom_cam_recoil.Dispersion += delta;
+    clamp(cam_recoil.Dispersion, EPS, 2.0f);
+    clamp(zoom_cam_recoil.Dispersion, EPS, 2.0f);
+}
+
+void CWeapon::script_set_misfire(float prob)
+{
+    misfireProbability = std::clamp(prob, 0.0f, 1.0f);
+}
+
+float CWeapon::script_get_misfire() const
+{
+    return misfireProbability;
+}
+
+void CWeapon::script_add_bullet_speed(float delta)
+{
+    m_fStartBulletSpeed += delta;
+    clamp(m_fStartBulletSpeed, 1.0f, 1000.0f);
+}

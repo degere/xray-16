@@ -876,6 +876,19 @@ public:
     void IterateInstalledUpgrades(luabind::functor<void> functor);
     bool WeaponInGrenadeMode();
 
+    // === Script API para mods: stats de arma en runtime (roguelike chips) ===
+    // No hacen nada si el objeto no es un arma.
+    void AddHitPower(float delta);
+    float GetHitPower() const;
+    void SetWeaponRPM(float rpm);
+    float GetWeaponRPM() const;
+    void AddWeaponDispersion(float delta_deg);
+    void AddWeaponRecoil(float delta);
+    void SetWeaponMisfire(float prob);
+    float GetWeaponMisfire() const;
+    void AddWeaponBulletSpeed(float delta);
+    void AddWeaponMagSize(int delta);
+
     //Car
     CScriptGameObject* GetAttachedVehicle();
     void AttachVehicle(CScriptGameObject* veh, bool bForce = false);

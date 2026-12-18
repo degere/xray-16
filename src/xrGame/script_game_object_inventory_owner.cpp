@@ -1795,6 +1795,70 @@ bool CScriptGameObject::CanInstallUpgrade(pcstr upgrade) const
     return ai().alife().inventory_upgrade_manager().can_install_upgrade(*item, upgrade);
 }
 
+// ---------------------------------------------------------------------------
+// Script API para mods: stats de arma en runtime (roguelike chips).
+// No hacen nada si el objeto no es un arma.
+// ---------------------------------------------------------------------------
+void CScriptGameObject::AddHitPower(float delta)
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    if (wpn) wpn->script_add_hit_power(delta);
+}
+
+float CScriptGameObject::GetHitPower() const
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    return wpn ? wpn->script_get_hit_power() : 0.0f;
+}
+
+void CScriptGameObject::SetWeaponRPM(float rpm)
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    if (wpn) wpn->script_set_rpm(rpm);
+}
+
+float CScriptGameObject::GetWeaponRPM() const
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    return wpn ? wpn->script_get_rpm() : 0.0f;
+}
+
+void CScriptGameObject::AddWeaponDispersion(float delta_deg)
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    if (wpn) wpn->script_add_dispersion(delta_deg);
+}
+
+void CScriptGameObject::AddWeaponRecoil(float delta)
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    if (wpn) wpn->script_add_recoil(delta);
+}
+
+void CScriptGameObject::SetWeaponMisfire(float prob)
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    if (wpn) wpn->script_set_misfire(prob);
+}
+
+float CScriptGameObject::GetWeaponMisfire() const
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    return wpn ? wpn->script_get_misfire() : 0.0f;
+}
+
+void CScriptGameObject::AddWeaponBulletSpeed(float delta)
+{
+    CWeapon* wpn = smart_cast<CWeapon*>(&object());
+    if (wpn) wpn->script_add_bullet_speed(delta);
+}
+
+void CScriptGameObject::AddWeaponMagSize(int delta)
+{
+    CWeaponMagazined* wpn = smart_cast<CWeaponMagazined*>(&object());
+    if (wpn) wpn->script_add_mag_size(delta);
+}
+
 bool CScriptGameObject::HasUpgrade(pcstr upgrade) const
 {
     CInventoryItem* item = smart_cast<CInventoryItem*>(&object());

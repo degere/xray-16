@@ -409,6 +409,19 @@ public:
     IC int GetAmmoMagSize() const { return iMagazineSize; }
     int GetSuitableAmmoTotal(bool use_item_to_spawn = false) const;
 
+    // === Script API para mods (p. ej. chips roguelike) ===
+    // Modifican stats de fuego en runtime. No persisten en guardados:
+    // el mod debe reaplicarlos al cargar.
+    void script_add_hit_power(float delta);      // suma delta al dano (fvHitPower + critico)
+    float script_get_hit_power() const;          // dano base (dificultad master)
+    void script_set_rpm(float rpm);              // cadencia en tiros/min (recalcula fOneShotTime)
+    float script_get_rpm() const;
+    void script_add_dispersion(float delta_deg); // precision: suma delta_en_grados a la dispersion base
+    void script_add_recoil(float delta);         // control: suma delta a la dispersion de camara
+    void script_set_misfire(float prob);         // fiabilidad: probabilidad de atascamento [0..1]
+    float script_get_misfire() const;            // probabilidad de atascamento actual
+    void script_add_bullet_speed(float delta);   // velocidad de bala
+
     void SetAmmoElapsed(int ammo_count);
 
     virtual void OnMagazineEmpty();
